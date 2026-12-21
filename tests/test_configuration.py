@@ -125,6 +125,24 @@ class ConfigurationTests(unittest.TestCase):
                     config = self.config(root, codex_config_file=value)
                     self.assertEqual(siteconfig.load(config, root=root)[3], data)
 
+    def test_codex_settings_validate_context_bounds_and_provider(self):
+        valid = siteconfig.tomllib.loads((ROOT / 'config/codex/config.toml').read_text())
+        siteconfig.validate_codex_settings(valid)
+        siteconfig.validate_codex_settings({})
+        for field, value in [('model', ''), ('model_provider', 1), ('model_reasoning_effort', ''), ('model_context_window', 0),
+                             ('model_context_window', True), ('model_auto_compact_token_limit', -1), ('model_provider', 'undefined-provider')]:
+            settings = dict(valid)
+            settings[field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                siteconfig.validate_codex_settings(settings)
+        settings = {**valid, 'model_auto_compact_token_limit': 828401}
+        with self.assertRaisesRegex(ValueError, 'usable context'):
+            siteconfig.validate_codex_settings(settings)
+        broken = json.loads(json.dumps(valid))
+        broken['model_providers']['openai_next']['env_key'] = ''
+        with self.assertRaisesRegex(ValueError, 'env_key'):
+            siteconfig.validate_codex_settings(broken)
+
     def test_codex_rejects_invalid_toml_and_missing_input(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

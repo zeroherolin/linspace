@@ -1,288 +1,298 @@
 {
   "schema": 1,
-  "source_url": "https://gitee.com/zeroherolin/linspace-assets/tree/assets-20261101-1",
+  "source_url": "https://gitee.com/zeroherolin/linspace-assets/tree/assets-20261221-1",
   "assets": {
     "mihomo-amd64-v1": {
-      "version": "1.19.33",
-      "sha256": "8ec92e7b2fdc6b853ba00156bab7e4e965c8b0d843b8c4ac8ab98795f02ad524",
-      "size": 22893964,
-      "raw_sha256": "19cbe7ba1523a92ed2d0a30716ea093de57db05b7844db23de2b9c21fd7a1afa",
-      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.33/mihomo-linux-amd64-v1-v1.19.33.gz",
+      "version": "1.19.35",
+      "sha256": "9380a643f794c115f4ac25ee6a78267e88992290222dea2b3e3523ae5e622ccb",
+      "size": 22782307,
+      "raw_sha256": "183f7f842cd7cd5d545e663c83dfa40af50dd82ed1984670157297ad1f3aa6d4",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-v1-v1.19.35.gz",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261022-1/mihomo-amd64-v1-8ec92e7b2fdc6b85.part000",
-          "sha256": "8ec92e7b2fdc6b853ba00156bab7e4e965c8b0d843b8c4ac8ab98795f02ad524",
-          "size": 22893964
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/mihomo-amd64-v1-9380a643f794c115.part000",
+          "sha256": "9380a643f794c115f4ac25ee6a78267e88992290222dea2b3e3523ae5e622ccb",
+          "size": 22782307
         }
       ]
     },
     "mihomo-arm64": {
-      "version": "1.19.33",
-      "sha256": "ba408b317080ee265c46cb923a50018c1b82cbd708551cdd46a1e3e307396187",
-      "size": 20824326,
-      "raw_sha256": "8c73570d9a5f388bc2f58eee0b347ccfab84fb3cf1a0f8f2cf5eac7005fbcdc0",
-      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.33/mihomo-linux-arm64-v1.19.33.gz",
+      "version": "1.19.35",
+      "sha256": "c905e5b269be631c0b0335ea23e26693d168f01ffc6bedcd818f6e7fa86fcf94",
+      "size": 20698645,
+      "raw_sha256": "482a2c247334e892356598d956d492067d100cc7cc874145b0e0c96e4529db13",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-arm64-v1.19.35.gz",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261022-1/mihomo-arm64-ba408b317080ee26.part000",
-          "sha256": "ba408b317080ee265c46cb923a50018c1b82cbd708551cdd46a1e3e307396187",
-          "size": 20824326
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/mihomo-arm64-c905e5b269be631c.part000",
+          "sha256": "c905e5b269be631c0b0335ea23e26693d168f01ffc6bedcd818f6e7fa86fcf94",
+          "size": 20698645
         }
       ]
     },
     "geoip": {
-      "version": "2bb7877d772191daa2cac46cf4c530b19fab76b5f870bc431d5767bc933a34d4",
-      "sha256": "59c0dd1a87ac1fec3133c19e23c2c17c995ac594fa28df3d8bac6beba5ab500a",
-      "size": 3814897,
-      "raw_sha256": "2bb7877d772191daa2cac46cf4c530b19fab76b5f870bc431d5767bc933a34d4",
+      "version": "ccffaf79d3d76e0474ebdf5c9abc33cd6912f68a22898abddf32c8c063f0eeef",
+      "sha256": "f7d4689afb684636b6aa905e3a2d3780aec4a04a1578f9b51a2e6a3e26ea5be1",
+      "size": 3596692,
+      "raw_sha256": "ccffaf79d3d76e0474ebdf5c9abc33cd6912f68a22898abddf32c8c063f0eeef",
       "url": "",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/raw/assets-20260910-1/files/geoip-59c0dd1a87ac1fec.part000",
-          "sha256": "59c0dd1a87ac1fec3133c19e23c2c17c995ac594fa28df3d8bac6beba5ab500a",
-          "size": 3814897
+          "url": "https://gitee.com/zeroherolin/linspace-assets/raw/assets-20261221-1/files/geoip-f7d4689afb684636.part000",
+          "sha256": "f7d4689afb684636b6aa905e3a2d3780aec4a04a1578f9b51a2e6a3e26ea5be1",
+          "size": 3596692
         }
       ]
     },
     "claude-linux-x64": {
-      "version": "2.1.308",
-      "sha256": "fe93ed370d9c77ae3cc738ea96c14e034fe752f32321f1ae83fdbc937b24f9a1",
-      "size": 129987742,
+      "version": "2.1.353",
+      "sha256": "e2787ffef6b6a1a526942854a2bac5f199189be1cbcc4b34af02de4fbbd08f9d",
+      "size": 161778606,
       "url": "",
       "compression": "gzip",
-      "raw_sha256": "356733f185fa988e6bf3aa9a555269fdd167982a2e2a80d3c8a78037bb92ad58",
-      "raw_size": 292232560,
-      "raw_url": "https://downloads.claude.ai/claude-code-releases/2.1.308/linux-x64/claude",
+      "raw_sha256": "6c8bbf41f69362e84ab62bfc261cd6d191de8c8c004fe4c4a93774e4c08df399",
+      "raw_size": 324371120,
+      "raw_url": "https://downloads.claude.ai/claude-code-releases/2.1.353/linux-x64/claude",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261101-1/claude-linux-x64-fe93ed370d9c77ae.part000",
-          "sha256": "e12cfd93ec0aa3e8cf795bc8d92b44a7d9060384bbd5e157f338e148b15c1746",
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/claude-linux-x64-e2787ffef6b6a1a5.part000",
+          "sha256": "0ee2473d6ef35db76310827b67087d494b612bf6edf173bdc8a46c0d3f275e08",
           "size": 96000000
         },
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261101-1/claude-linux-x64-fe93ed370d9c77ae.part001",
-          "sha256": "b1d7d9d8372a257dba40da2a248e611c3e506e3c68b7d83778fc0bf9f9f013a1",
-          "size": 33987742
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/claude-linux-x64-e2787ffef6b6a1a5.part001",
+          "sha256": "ae5bccb3449be55aa26533287e5ae154b8e8c97590db9a1472f8a3ab5c2a6c06",
+          "size": 65778606
         }
       ]
     },
     "claude-linux-arm64": {
-      "version": "2.1.308",
-      "sha256": "7925134995aa09aa737500bd91f005d173d822ec7c15bae61c974c834ba6da3f",
-      "size": 129738200,
+      "version": "2.1.353",
+      "sha256": "51ef073e1ea36aa6436694d15ec9e3a4bc4da0f17b99d8036fba4bcf3d5efa2a",
+      "size": 164391222,
       "url": "",
       "compression": "gzip",
-      "raw_sha256": "fdd22e6cbb734d580f5664c48df4294eeec850218ff07f186f9af30426396ee1",
-      "raw_size": 292085944,
-      "raw_url": "https://downloads.claude.ai/claude-code-releases/2.1.308/linux-arm64/claude",
+      "raw_sha256": "c0a351036fc325af165946ea617f801764388bfa24adf211f778fcbcefb5b75c",
+      "raw_size": 348186184,
+      "raw_url": "https://downloads.claude.ai/claude-code-releases/2.1.353/linux-arm64/claude",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261101-1/claude-linux-arm64-7925134995aa09aa.part000",
-          "sha256": "6d333d4268e65dc0e55e3027fc5dc927f271ec15bd62fcc2929d5fb7f961d894",
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/claude-linux-arm64-51ef073e1ea36aa6.part000",
+          "sha256": "d52fa8cc7b5253a7396a18c4821302acbb1658b32b5f191ffc08519a26ca8e18",
           "size": 96000000
         },
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261101-1/claude-linux-arm64-7925134995aa09aa.part001",
-          "sha256": "ffa1066ea22726665e40c1fb442997e7b6e4716826351c656b7697f5ff603dfd",
-          "size": 33738200
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/claude-linux-arm64-51ef073e1ea36aa6.part001",
+          "sha256": "5c46a817e7c960e5db0a6864e0de08232309b740c875919697ee68b922e81a60",
+          "size": 68391222
         }
       ]
     },
     "codex-linux-x64": {
-      "version": "0.163.0",
-      "sha256": "582646c6bf0561eb0de540f7fc85b9121b0091a826bc6e96830b7f1722122182",
-      "size": 159424486,
+      "version": "0.179.0",
+      "sha256": "415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf",
+      "size": 197932681,
       "target": "x86_64-unknown-linux-musl",
-      "url": "https://github.com/openai/codex/releases/download/rust-v0.163.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261022-1/codex-linux-x64-582646c6bf0561eb.part000",
-          "sha256": "9b40cffe5093b97545938d43ff03a3b32f52606ae7f37dc2e24f2f18e2088d5d",
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/codex-linux-x64-415bdd1152999b6d.part000",
+          "sha256": "707ac76c3a4844bb3ba5231a3b016ac53fc85088e016793955928f8380a84cbf",
           "size": 96000000
         },
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261022-1/codex-linux-x64-582646c6bf0561eb.part001",
-          "sha256": "b83ca6b2aa7a895cf515cdead94530982485ee36798c6ebf0f3f66e22c444529",
-          "size": 63424486
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/codex-linux-x64-415bdd1152999b6d.part001",
+          "sha256": "ecb2f718560053b52b3bf4a8a1500211a5689dc3391fd16093f30a455a8cbdfa",
+          "size": 96000000
+        },
+        {
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/codex-linux-x64-415bdd1152999b6d.part002",
+          "sha256": "26966addeb6efeb74f5772e7df3870453a5484169e1fdd846d6efcfc95a820b3",
+          "size": 5932681
         }
       ]
     },
     "codex-linux-arm64": {
-      "version": "0.163.0",
-      "sha256": "9d8ecf2d19d3e184877983902d6c85de48b3888dcb72c382a8a0c975845927fb",
-      "size": 149800043,
+      "version": "0.179.0",
+      "sha256": "2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179",
+      "size": 199794820,
       "target": "aarch64-unknown-linux-musl",
-      "url": "https://github.com/openai/codex/releases/download/rust-v0.163.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261022-1/codex-linux-arm64-9d8ecf2d19d3e184.part000",
-          "sha256": "1d882aab0853466d8580ef1cb4719ea3e1fa424cdbb511a8e504f2b48284fd34",
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/codex-linux-arm64-2e03124a73bd05e3.part000",
+          "sha256": "4578ad37b061bdf43ef82a1f565a22c4862fd44e335b7ae016dd0430b211e732",
           "size": 96000000
         },
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261022-1/codex-linux-arm64-9d8ecf2d19d3e184.part001",
-          "sha256": "705d190d3d697b01b8565ff16ee3b9d581c85e59f7c770c65367c92198357e6f",
-          "size": 53800043
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/codex-linux-arm64-2e03124a73bd05e3.part001",
+          "sha256": "b0692c396b4803f36d656c644009f47e8e5158338082279b1893174c30db8203",
+          "size": 96000000
+        },
+        {
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/codex-linux-arm64-2e03124a73bd05e3.part002",
+          "sha256": "09248dd82d7b0c641c832616a6c2b331e7136e366ec2ca9685c4e36df840f3aa",
+          "size": 7794820
         }
       ]
     },
     "python-linux-x64": {
-      "version": "3.12.15+20261021",
-      "sha256": "6d7521138fd33afddc1ccd08abb007d9a2829e38117c2576f9efdc0ec73ce772",
-      "size": 34479606,
-      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.12.15%2B20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "version": "3.12.16+20261215",
+      "sha256": "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad",
+      "size": 31010528,
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261022-1/python-linux-x64-6d7521138fd33afd.part000",
-          "sha256": "6d7521138fd33afddc1ccd08abb007d9a2829e38117c2576f9efdc0ec73ce772",
-          "size": 34479606
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/python-linux-x64-482ab7e324d42b07.part000",
+          "sha256": "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad",
+          "size": 31010528
         }
       ]
     },
     "python-linux-arm64": {
-      "version": "3.12.15+20261021",
-      "sha256": "b4567aa5a11f51b540c4dfd9e082ebf23e554f8ac17b85caa6cea23e83693394",
-      "size": 29198711,
-      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.12.15%2B20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "version": "3.12.16+20261215",
+      "sha256": "377068f63325422b75679c9c1b3f9a73d5630ea545b289cfe4bc6b969dfd1c20",
+      "size": 27197460,
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261022-1/python-linux-arm64-b4567aa5a11f51b5.part000",
-          "sha256": "b4567aa5a11f51b540c4dfd9e082ebf23e554f8ac17b85caa6cea23e83693394",
-          "size": 29198711
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/python-linux-arm64-377068f63325422b.part000",
+          "sha256": "377068f63325422b75679c9c1b3f9a73d5630ea545b289cfe4bc6b969dfd1c20",
+          "size": 27197460
         }
       ]
     },
     "caddy-linux-x64": {
-      "version": "2.11.7",
-      "sha256": "a22b914ffd1958da42bc7ab13b7b62c6100634e0798ab594891d2d61d53ba749",
-      "size": 18142322,
-      "url": "https://github.com/caddyserver/caddy/releases/download/v2.11.7/caddy_2.11.7_linux_amd64.deb",
+      "version": "2.11.9",
+      "sha256": "bbea4aeaadc86b233c168cc33bad9daa1cbce756dc08949b783b45398f8e65cb",
+      "size": 18049414,
+      "url": "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_amd64.deb",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261022-1/caddy-linux-x64-a22b914ffd1958da.part000",
-          "sha256": "a22b914ffd1958da42bc7ab13b7b62c6100634e0798ab594891d2d61d53ba749",
-          "size": 18142322
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/caddy-linux-x64-bbea4aeaadc86b23.part000",
+          "sha256": "bbea4aeaadc86b233c168cc33bad9daa1cbce756dc08949b783b45398f8e65cb",
+          "size": 18049414
         }
       ]
     },
     "caddy-linux-arm64": {
-      "version": "2.11.7",
-      "sha256": "ca8ae5a50439642d7672344b4ec64e47cbddf81beb5da302420a78522eb5a47e",
-      "size": 16511820,
-      "url": "https://github.com/caddyserver/caddy/releases/download/v2.11.7/caddy_2.11.7_linux_arm64.deb",
+      "version": "2.11.9",
+      "sha256": "a226cafaddf2db7f392d232cecccc8b3bfaf8b2919f65d80e5e6aed15a97fe66",
+      "size": 16370090,
+      "url": "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_arm64.deb",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261022-1/caddy-linux-arm64-ca8ae5a50439642d.part000",
-          "sha256": "ca8ae5a50439642d7672344b4ec64e47cbddf81beb5da302420a78522eb5a47e",
-          "size": 16511820
+          "url": "https://gitee.com/zeroherolin/linspace-assets/releases/download/assets-20261221-1/caddy-linux-arm64-a226cafaddf2db7f.part000",
+          "sha256": "a226cafaddf2db7f392d232cecccc8b3bfaf8b2919f65d80e5e6aed15a97fe66",
+          "size": 16370090
         }
       ]
     },
     "claude-darwin-x64": {
-      "version": "2.1.308",
-      "sha256": "b299c0c3f24438b05efac51497544e3ee27e8bb2018b4194d003ee7731ef1374",
-      "size": 125390568,
+      "version": "2.1.353",
+      "sha256": "afad37be82912d8da60265eb4940918f9044ab405382c2001521ac51fa774726",
+      "size": 155856394,
       "url": "",
       "compression": "gzip",
-      "raw_sha256": "9a0bc140f5fb06e6366624d770371ef290e6731d1e84c4def5daf4df946d1b59",
-      "raw_size": 285902384,
-      "raw_url": "https://downloads.claude.ai/claude-code-releases/2.1.308/darwin-x64/claude",
+      "raw_sha256": "3584f9a715d2de3bdcd79a77b593cf44031df376fca2add271a1bb6c1ecfa8f7",
+      "raw_size": 316101392,
+      "raw_url": "https://downloads.claude.ai/claude-code-releases/2.1.353/darwin-x64/claude",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261101-1/claude-darwin-x64-b299c0c3f24438b0.part000",
-          "sha256": "9243884ce0eca054758f067a126c97cf4fc6edf6134c15881a8dbf591374f3e7",
+          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261221-1/claude-darwin-x64-afad37be82912d8d.part000",
+          "sha256": "f0a95cf0b619fcd9caa8634fe94da0c5f66dc39d12be5c3970c432af228dd5aa",
           "size": 96000000
         },
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261101-1/claude-darwin-x64-b299c0c3f24438b0.part001",
-          "sha256": "0b0826210f0a976030cb368f25cc7afc887bfb467619d28390f633357c9466c4",
-          "size": 29390568
+          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261221-1/claude-darwin-x64-afad37be82912d8d.part001",
+          "sha256": "d48f3617a3cfa0ae83a020587eddab4d46edaaffc74473cc1986a3946767146e",
+          "size": 59856394
         }
       ]
     },
     "claude-darwin-arm64": {
-      "version": "2.1.308",
-      "sha256": "0d2bc15e38b817211a796cb43092c41524ab6566e1e361d6cde01d116e2c3426",
-      "size": 119670903,
+      "version": "2.1.353",
+      "sha256": "38d7465c5e9128aeeeaaa32d31cc35cb53d8f1b7aeb25864cb65c6c743f2ff53",
+      "size": 154980440,
       "url": "",
       "compression": "gzip",
-      "raw_sha256": "ca923c86ac84b30574a82331a05b6e066c27477a926ceaffe46a845a33e4dd37",
-      "raw_size": 274675680,
-      "raw_url": "https://downloads.claude.ai/claude-code-releases/2.1.308/darwin-arm64/claude",
+      "raw_sha256": "c4b5965ddbc5a048f030e4a4ffc7afe572c85de113ecaf26f1ed1dbe2b125de5",
+      "raw_size": 337297328,
+      "raw_url": "https://downloads.claude.ai/claude-code-releases/2.1.353/darwin-arm64/claude",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261101-1/claude-darwin-arm64-0d2bc15e38b81721.part000",
-          "sha256": "02f6b590b8584d21871c9dbd0117bd1e48b1ab9b5693da0a00837f84dd4d6ed4",
+          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261221-1/claude-darwin-arm64-38d7465c5e9128ae.part000",
+          "sha256": "a46c7874d616d12c4d9e7b513a5df4507a204c746738c50486eb662c22ef99bb",
           "size": 96000000
         },
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261101-1/claude-darwin-arm64-0d2bc15e38b81721.part001",
-          "sha256": "2b7b139e94bb2aa3e704fa23f537feff1572623997f581c8ee43e92345207b01",
-          "size": 23670903
+          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261221-1/claude-darwin-arm64-38d7465c5e9128ae.part001",
+          "sha256": "eef6a2ccd4d9594ce14ebe1013ef1e0eb1fc3576cd4cb08fafce636797562b19",
+          "size": 58980440
         }
       ]
     },
     "codex-darwin-x64": {
-      "version": "0.163.0",
-      "sha256": "0c182d6194da7003943678dc87866b54b3dee719edaf8d092f304affbc6b57d1",
-      "size": 144982749,
+      "version": "0.179.0",
+      "sha256": "5010d99ff76640592280ef1a9af4b784ea7dd035baddca03894bc32892c03f61",
+      "size": 190376738,
       "target": "x86_64-apple-darwin",
-      "url": "https://github.com/openai/codex/releases/download/rust-v0.163.0/codex-package-x86_64-apple-darwin.tar.gz",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-apple-darwin.tar.gz",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261022-1/codex-darwin-x64-0c182d6194da7003.part000",
-          "sha256": "bc2bbd2448c367670ec96ba321c51746e9dc56b0ec428ccdd04ef4e161f4bd6e",
+          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261221-1/codex-darwin-x64-5010d99ff7664059.part000",
+          "sha256": "a88e92bd2f0e1d79564dbdc5d7b558d318214481dc5dc3885e330ab1d07ce426",
           "size": 96000000
         },
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261022-1/codex-darwin-x64-0c182d6194da7003.part001",
-          "sha256": "f7f9688d5c6e04ddee002bec8fef2a53502bbe9800a3da74b57bbc76abc95a63",
-          "size": 48982749
+          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261221-1/codex-darwin-x64-5010d99ff7664059.part001",
+          "sha256": "f4028fb1b2f84a66a2d50d191a0121c7b439c0a37f36b404d6742267ac3519a2",
+          "size": 94376738
         }
       ]
     },
     "codex-darwin-arm64": {
-      "version": "0.163.0",
-      "sha256": "b0344fc2e41f15e0071147e5869008047b8ff4bf2c4a8897975d3bae3f103b34",
-      "size": 133412281,
+      "version": "0.179.0",
+      "sha256": "f5ddaf7d46079c0129c96a7f338aaa45720dc01ff0c27354c211e7beeecc9333",
+      "size": 175895402,
       "target": "aarch64-apple-darwin",
-      "url": "https://github.com/openai/codex/releases/download/rust-v0.163.0/codex-package-aarch64-apple-darwin.tar.gz",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-aarch64-apple-darwin.tar.gz",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261022-1/codex-darwin-arm64-b0344fc2e41f15e0.part000",
-          "sha256": "2cbec74debade3fe9f3be50335a8d4d917805b1cd18b962402086dfa299fb9e0",
+          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261221-1/codex-darwin-arm64-f5ddaf7d46079c01.part000",
+          "sha256": "4bb6f93333452e7c59b467cbb8cb735493149e13dc176f95b30227b8d2b8165f",
           "size": 96000000
         },
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261022-1/codex-darwin-arm64-b0344fc2e41f15e0.part001",
-          "sha256": "81c96f596118e821c4195c5984c4098978d3b206c8354caa703bbdfc9be694f4",
-          "size": 37412281
+          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261221-1/codex-darwin-arm64-f5ddaf7d46079c01.part001",
+          "sha256": "0c5bdc9fd4faba361ca6c1bc04b96981583be0f1632778d83509418824f72941",
+          "size": 79895402
         }
       ]
     },
     "python-darwin-x64": {
-      "version": "3.12.15+20261021",
-      "sha256": "f12e0504397683d6be0745ffd4c39ef45a455cec169adf35c628840d06133773",
-      "size": 24740782,
-      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.12.15%2B20261021-x86_64-apple-darwin-install_only_stripped.tar.gz",
+      "version": "3.12.16+20261215",
+      "sha256": "c6383b7e07bfda82bde259e716b1a66b57e794601bc883c4a60a14d5685fa995",
+      "size": 22298272,
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only_stripped.tar.gz",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261022-1/python-darwin-x64-f12e0504397683d6.part000",
-          "sha256": "f12e0504397683d6be0745ffd4c39ef45a455cec169adf35c628840d06133773",
-          "size": 24740782
+          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261221-1/python-darwin-x64-c6383b7e07bfda82.part000",
+          "sha256": "c6383b7e07bfda82bde259e716b1a66b57e794601bc883c4a60a14d5685fa995",
+          "size": 22298272
         }
       ]
     },
     "python-darwin-arm64": {
-      "version": "3.12.15+20261021",
-      "sha256": "7b8d00b751db21cea87dc551a8f8165147c5fbc5251d5537d7e5497dde00a219",
-      "size": 25017408,
-      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.12.15%2B20261021-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "version": "3.12.16+20261215",
+      "sha256": "608715a9847420a9928bdf8d2fb8138b85fdd688880a5f957c25513160597255",
+      "size": 22754654,
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
       "parts": [
         {
-          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261022-1/python-darwin-arm64-7b8d00b751db21ce.part000",
-          "sha256": "7b8d00b751db21cea87dc551a8f8165147c5fbc5251d5537d7e5497dde00a219",
-          "size": 25017408
+          "url": "https://gitee.com/zeroherolin/linspace-assets-macos/releases/download/assets-20261221-1/python-darwin-arm64-608715a9847420a9.part000",
+          "sha256": "608715a9847420a9928bdf8d2fb8138b85fdd688880a5f957c25513160597255",
+          "size": 22754654
         }
       ]
     }

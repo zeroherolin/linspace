@@ -29,7 +29,7 @@ If Git reports HTTP/2 framing errors, retry with `git -c http.version=HTTP/1.1 -
 
 ## Shared client configuration
 
-Select `claude_settings_file`, `codex_config_file` and `tmux_config_file` in the site profile, then redeploy. Claude Code and Codex clients download the new files themselves and restart their tools; tmux users download `/tmux/config` again and reload it. Keep custom files in `local/` so updates pull cleanly. Client `auth.json` files and tokens must never be published. Refresh Codex model metadata with the [catalog procedure](architecture.md#codex-preset-and-catalog).
+Select `claude_settings_file`, `codex_config_file` and `tmux_config_file` in the site profile, then redeploy. Claude Code and Codex clients download the new files themselves and restart their tools; tmux users download `/tmux/config` again and reload it. Keep custom files in `local/` so updates pull cleanly. Client `auth.json` files and tokens must never be published. Codex model metadata comes from the catalog bundled with the client; review the [preset](architecture.md#codex-preset) when updating it.
 
 ## Stash authorized keys
 

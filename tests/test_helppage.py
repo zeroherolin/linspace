@@ -113,7 +113,7 @@ class HelpPageTests(unittest.TestCase):
         self.assertIn('<h1>Linspace Help</h1>', page)
         self.assertEqual(headings(page), ['tmux', 'Claude Code', 'Codex', 'Uninstall'])
         for route in ('/tmux/install', '/tmux/config', '/tmux/uninstall', '/claude/install', '/claude/config', '/claude/uninstall',
-                      '/codex/install', '/codex/config', '/codex/models_1m', '/codex/auth', '/codex/uninstall'):
+                      '/codex/install', '/codex/config', '/codex/uninstall'):
             self.assertIn(f'https://help.example.test{route}', page)
         tmux_section = section(page, 'tmux')
         self.assertEqual(tmux_section.count('<pre '), 1)
@@ -131,7 +131,7 @@ class HelpPageTests(unittest.TestCase):
         self.assertEqual(headings(page), ['SSH key', 'Mihomo', 'tmux', 'Claude Code', 'Codex', 'Stash', 'Uninstall'])
         for route in ('/ssh/team.pub', '/mihomo/install', '/mihomo/sub', '/mihomo/restart', '/mihomo/uninstall',
                       '/tmux/install', '/tmux/config', '/tmux/uninstall', '/claude/install', '/claude/config', '/claude/uninstall',
-                      '/codex/install', '/codex/config', '/codex/models_1m', '/codex/auth', '/codex/uninstall',
+                      '/codex/install', '/codex/config', '/codex/uninstall',
                       '/stash/upload7', '/stash/download7', '/stash/clear'):
             self.assertIn(f'https://help.example.test{route}', page)
         short = helppage.help_page(self.config)

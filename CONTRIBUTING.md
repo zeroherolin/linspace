@@ -28,7 +28,7 @@ Templates support `@@include:src/component/file@@`, `@@DOMAIN@@`, `@@PAGE_DOMAIN
 
 ## Versions and dependencies
 
-Download versions and hashes come from `config/downloads.json`, exported from the separate resource project; it is the only interface to download hosting. Validate Mihomo API behavior when changing its version. Update the Codex catalog with `python3 scripts/codex_catalog.py --refresh` from a reviewed CLI version ([policy](docs/architecture.md#codex-preset-and-catalog)); normal builds need neither Codex nor network access.
+Download versions and hashes come from `config/downloads.json`, exported from the separate resource project; it is the only interface to download hosting. Validate Mihomo API behavior when changing its version. Codex model metadata comes from the catalog bundled with the client ([preset](docs/architecture.md#codex-preset)); normal builds need neither Codex nor network access.
 
 `vendor/manifest.json` records the bundled `tomli` and PyYAML versions and checksums; each ZIP contains only runtime code and its MIT license. `vendor/notices/` holds licenses shipped with downloaded programs. Update these as a reviewed bundle without editing upstream code or removing notices.
 

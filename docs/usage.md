@@ -115,27 +115,26 @@ curl -fsSL https://your-domain.cn/codex/install | bash
 export PATH="$HOME/.local/bin:$PATH"
 install -d -m 700 ~/.codex
 curl -fsSL https://your-domain.cn/codex/config -o ~/.codex/config.toml
-curl -fsSL https://your-domain.cn/codex/models_1m -o ~/.codex/models-1m.json
-chmod 600 ~/.codex/config.toml ~/.codex/models-1m.json
+chmod 600 ~/.codex/config.toml
 ```
 
-Install and update behave as for Claude Code. The downloads replace `config.toml` and the model catalog; keep both in the same directory. The [bundled preset](../config/codex/config.toml) selects `gpt-6-astra`, `xhigh` reasoning and a 1M context budget; the catalog also offers `gpt-6.1-sol`, `gpt-6-sol` and `gpt-5.6-sol` with the same budget through the relay `https://us.api.openai-next.com/v1`, with `danger-full-access` and `on-request` / `auto_review` approvals. The provider must support the selected model and context size.
+Install and update behave as for Claude Code. The download replaces `config.toml`. Model metadata comes from the catalog bundled with Codex. The [bundled preset](../config/codex/config.toml) selects `gpt-6.3-astra`, `xhigh` reasoning and an 872,000-token context window (Codex uses 95% of it; auto-compaction starts at 750,000), through `https://us.api.openai-next.com/v1` with `danger-full-access` and `on-request` / `auto_review` approvals. The provider reads its API key from the `OPENAI_NEXT_API_KEY` environment variable; the provider must support the selected model and context size.
 
-Save the provider token:
+Export the provider token in the environment that starts Codex:
 
 ```sh
-curl -fsSL https://your-domain.cn/codex/auth | bash
+export OPENAI_NEXT_API_KEY='YOUR_CODEX_TOKEN'
 ```
 
-The script asks for `base_url` visibly (Enter keeps the current value) and then reads the token hidden. A nonempty URL replaces `base_url` for the provider selected in `config.toml`, which must already be downloaded. For unattended use, pass both values; note that command-line arguments are visible in shell history and the process list, so prefer the prompts on shared machines:
+Start `codex` in your project directory. OpenAI/ChatGPT account logins are stored in `auth.json`; use `codex login` for those, and `codex login status` shows the saved state. Restart after changing settings.
+
+The optional auth script saves API credentials to `auth.json` with mode `600` for providers that use stored credentials. It asks for `base_url` visibly (Enter keeps the current value) and then reads the token hidden. A nonempty URL replaces `base_url` for the provider selected in `config.toml`, which must already be downloaded. For unattended use, pass both values; note that command-line arguments are visible in shell history and the process list, so prefer the prompts on shared machines:
 
 ```sh
 curl -fsSL https://your-domain.cn/codex/auth | bash -s -- -t 'YOUR_CODEX_TOKEN' -u 'https://relay.example/v1'
 ```
 
-`-t` disables all prompts; without `-u`, `config.toml` is untouched. The URL must be an absolute HTTP(S) address without userinfo, whitespace or a fragment; invalid input changes nothing. Credentials are written to `auth.json` with mode `600` and are not sent to the site or the provider. For ChatGPT account sign-in, use `codex login` instead.
-
-Start `codex` in your project directory; `codex login status` shows whether credentials are saved. Restart after changing settings or the catalog.
+`-t` disables all prompts; without `-u`, `config.toml` is untouched. The URL must be an absolute HTTP(S) address without userinfo, whitespace or a fragment; invalid input changes nothing. Credentials are not sent to the site or the provider.
 
 ## Stash
 

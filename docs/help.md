@@ -39,18 +39,17 @@ cd /path/to/project && claude
 
 ## Codex
 
-Keep the configuration and model catalog together. The optional auth command asks for the relay URL, then reads the token without echo.
+Model metadata comes from the catalog bundled with Codex. The configured provider reads its key from `OPENAI_NEXT_API_KEY`.
 
 ```sh
 # Install and configure
 curl -fsSL https://your-domain.cn/codex/install | bash && install -d -m 700 ~/.codex
 curl -fsSL https://your-domain.cn/codex/config -o ~/.codex/config.toml
-curl -fsSL https://your-domain.cn/codex/models_1m -o ~/.codex/models-1m.json
-chmod 600 ~/.codex/config.toml ~/.codex/models-1m.json
+chmod 600 ~/.codex/config.toml
 export PATH="$HOME/.local/bin:$PATH"
 
 # Optional: relay credentials
-# curl -fsSL https://your-domain.cn/codex/auth | bash
+# export OPENAI_NEXT_API_KEY='YOUR_CODEX_TOKEN'
 
 # Start
 cd /path/to/project && codex

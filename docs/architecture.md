@@ -6,7 +6,6 @@
 | --- | --- |
 | `config/` and ignored `local/` | Templates, public presets, download manifest and operator inputs |
 | `scripts/siteconfig.py` | Domain, alias, filing, public-key and client-setting validation |
-| `scripts/codex_catalog.py` | Catalog integrity, consistency and refresh |
 | `scripts/helppage.py` | Render `docs/help.md` and `docs/help2.md` into `/help` and `/help2` |
 | `scripts/build.py` | Render files and create checksummed bundles |
 | `scripts/deploy.py` | Back up, activate, verify and recover |
@@ -37,7 +36,7 @@ All routes except published pages are served on the canonical `domain` only. Eve
 | `/tmux/config` | Shared `~/.tmux.conf` contents |
 | `/claude/install`, `/codex/install` | Installers with verified download fallback |
 | `/claude/config` | Public JSON |
-| `/codex/config`, `/codex/models_1m` | Public TOML and model catalog |
+| `/codex/config` | Public TOML |
 | `/codex/auth` | Script that writes credentials on the client |
 | `/claude/uninstall`, `/codex/uninstall` | Client uninstall scripts |
 | `/stash/upload0`–`7` | Upload scripts |
@@ -67,17 +66,9 @@ Unknown routes return 404. Public text is served with `no-store` and `nosniff`. 
 
 Every response carries `no-store`, `nosniff`, `X-Robots-Tag: noindex, nofollow` and `Referrer-Policy: strict-origin-when-cross-origin`, which keeps map tiles and other referrer-checked resources working. Pages may load `https://` resources and cannot be framed by other origins. All pages share one origin and its storage; they all come from authorized keys.
 
-## Codex preset and catalog
+## Codex preset
 
-| File | Purpose |
-| --- | --- |
-| `config/codex/config.toml` | Shared model, provider, context and client preferences |
-| `config/codex/models-1m.json` | Model entries exported from the official Codex CLI |
-| `config/codex/catalog-source.json` | Source version, export hash, overrides and output hash |
-
-Each model keeps its official instructions, capabilities, reasoning choices and service-tier metadata. Only `context_window` (1,000,000), `max_context_window` (1,050,000) and `effective_context_window_percent` (100) are overridden, matching the 1,050,000-token windows documented for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) and [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol); the bundled catalog's own windows are smaller. The overrides set the client's budget; they do not grant provider capacity or model access.
-
-The preset compacts at 900,000 tokens, uses `xhigh` reasoning, an OpenAI-compatible relay, `on-request` / `auto_review` approvals and `danger-full-access`. `cli_auth_credentials_store = "file"` keeps API credentials in the client's `auth.json`; credentials are never bundled. Since Codex 0.149 a custom provider sends those saved credentials only with `requires_openai_auth = true`, which the preset sets; the auth script warns when a local `config.toml` turns it off. Offline checks validate hashes, model IDs, context bounds, reasoning levels and TOML consistency against the [official schema](https://developers.openai.com/codex/config-schema.json), not the complete product schema. Refresh with `python3 scripts/codex_catalog.py --refresh` from a reviewed CLI version, then run `./linspace check`.
+`config/codex/config.toml` holds the shared model, provider, context and client preferences. Model metadata comes from the catalog bundled with Codex. The preset selects `gpt-6.3-astra` with an 872,000-token context window (Codex uses 95% of it, 828,400) and compacts at 750,000 tokens. It uses `xhigh` reasoning, the relay `https://us.api.openai-next.com/v1`, `on-request` / `auto_review` approvals and `danger-full-access`. `cli_auth_credentials_store = "file"` keeps OpenAI/ChatGPT logins in the client's `auth.json`; the `openai_next` provider instead reads its key from `OPENAI_NEXT_API_KEY` through `env_key`. Credentials are never bundled. The auth script writes `auth.json` for providers that use stored credentials and warns when a custom provider turns off sending them with `requires_openai_auth = false`. Offline checks validate TOML against the [official schema](https://developers.openai.com/codex/config-schema.json) and verify nonempty fields, context bounds and provider definitions, not the complete product schema.
 
 The auth script writes `auth.json` with mode `600` through a staged replacement that rolls back on failure and keeps no backup; its prompts and flags are in the [user guide](usage.md#codex).
 

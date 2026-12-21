@@ -8,7 +8,6 @@ import struct
 from urllib.parse import urlsplit
 import subprocess
 from pathlib import Path
-import codex_catalog
 
 from vendor import toml_parser
 tomllib = toml_parser()
@@ -173,10 +172,38 @@ def load(path, internal=False, root=ROOT):
     except (UnicodeError, tomllib.TOMLDecodeError) as exc:
         raise ValueError('Codex configuration must be valid UTF-8 TOML') from exc
     check_public_settings(codex_settings)
-    _, catalog = codex_catalog.load_catalog()
-    codex_catalog.validate_settings(codex_settings, catalog)
+    validate_codex_settings(codex_settings)
     tmux_config(config, root)
     return config, key_data, (json.dumps(settings, ensure_ascii=False, indent=2) + '\n').encode(), codex
+
+
+CODEX_PROVIDERS = {'openai', 'ollama', 'lmstudio', 'amazon-bedrock'}
+
+
+def validate_codex_settings(settings):
+    """Check what can be verified offline without imposing every CLI default."""
+    def positive_integer(value):
+        return type(value) is int and value > 0
+
+    for key in ('model', 'model_provider', 'model_reasoning_effort'):
+        if key in settings and (not isinstance(settings[key], str) or not settings[key]):
+            raise ValueError(f'Codex {key} must be a nonempty string')
+    window = settings.get('model_context_window')
+    limit = settings.get('model_auto_compact_token_limit')
+    if window is not None and not positive_integer(window):
+        raise ValueError('Codex context window is invalid')
+    if limit is not None and not positive_integer(limit):
+        raise ValueError('Codex auto-compaction threshold is invalid')
+    if window is not None and limit is not None and limit > window * 95 // 100:
+        raise ValueError('Codex auto-compaction threshold exceeds the usable context window or is invalid')
+    provider = settings.get('model_provider', 'openai')
+    if provider not in CODEX_PROVIDERS:
+        providers = settings.get('model_providers', {})
+        entry = providers.get(provider) if isinstance(providers, dict) else None
+        if not isinstance(entry, dict):
+            raise ValueError('Selected custom Codex provider has no definition')
+        if 'env_key' in entry and (not isinstance(entry['env_key'], str) or not entry['env_key']):
+            raise ValueError('Codex env_key must be a nonempty string')
 
 
 def stash_keys(config, published_key, root=ROOT):

@@ -53,7 +53,10 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((release / 'site/codex/install').read_text().startswith('#!/usr/bin/env bash'))
             self.assertNotIn('redir https://chatgpt.com', (release / 'config/Caddyfile').read_text())
             self.assertEqual((release / 'site/codex/config').read_bytes(), (ROOT / 'config/codex/config.toml').read_bytes())
-            self.assertEqual(build.siteconfig.tomllib.loads((release / 'site/codex/config').read_text())['model_catalog_json'], 'models-1m.json')
+            codex_settings = build.siteconfig.tomllib.loads((release / 'site/codex/config').read_text())
+            self.assertEqual(codex_settings['model'], 'gpt-6.3-astra')
+            self.assertNotIn('model_catalog_json', codex_settings)
+            self.assertFalse((release / 'site/codex/models_1m').exists())
             self.assertTrue((release / 'site/tmux/install').read_text().startswith('#!/usr/bin/env bash'))
             self.assertTrue((release / 'site/tmux/uninstall').read_text().startswith('#!/usr/bin/env bash'))
             self.assertEqual((release / 'site/tmux/config').read_bytes(), (ROOT / 'config/tmux.conf').read_bytes())
@@ -79,9 +82,6 @@ class BuildTests(unittest.TestCase):
             auth = (release / 'site/codex/auth').read_text()
             self.assertIn('https://custom.example.test/codex/auth', auth)
             subprocess.run(['bash', '-n'], input=auth, text=True, check=True)
-            models = release / 'site/codex/models_1m'
-            self.assertEqual(models.read_bytes(), (ROOT / 'config/codex/models-1m.json').read_bytes())
-            self.assertEqual({m['slug']: m['context_window'] for m in json.loads(models.read_text())['models']}, dict.fromkeys(['gpt-6.1-sol', 'gpt-6-astra', 'gpt-6-sol', 'gpt-5.6-sol'], 1000000))
             self.assertNotIn('ssh_public_key_file', (release / 'release.json').read_text())
             sha = hashlib.sha256((root / 'dist/linspace-site.tar.gz').read_bytes()).hexdigest()
             release = build.build(config, root / 'dist', internal=True)
@@ -107,9 +107,6 @@ class BuildTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 deploy.checked_release(release)
             extra.unlink()
-            (release / 'site/codex/models_1m').write_text('{"models":[]}')
-            with self.assertRaises(ValueError):
-                deploy.checked_release(release)
 
     def test_alias_hostnames_redirect_and_never_serve_content(self):
         with tempfile.TemporaryDirectory(prefix='linspace-build-test-') as tmp:

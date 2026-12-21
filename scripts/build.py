@@ -10,7 +10,6 @@ import shutil
 import tarfile
 from pathlib import Path
 import siteconfig
-import codex_catalog
 import downloads
 import helppage
 
@@ -97,7 +96,6 @@ def archive(directory):
 def build(config_path, output=None, internal=False):
     config, key, claude_settings, codex_config = siteconfig.load(config_path, internal)
     stash_keys = siteconfig.stash_keys(config, key)
-    codex_models, _ = codex_catalog.load_catalog(ROOT)
     output = Path(output or ROOT / 'dist').absolute()
     if output.is_symlink() or output == ROOT or not (output.name == 'dist' or output.name.startswith('linspace-build-')):
         raise ValueError('Build output must be a dist directory or a linspace-build-* temporary directory, never a symlink')
@@ -149,7 +147,6 @@ def build(config_path, output=None, internal=False):
         write(release, f'site/ssh/{published_key}', key)
     write(release, 'site/claude/config', claude_settings)
     write(release, 'site/codex/config', codex_config)
-    write(release, 'site/codex/models_1m', codex_models)
     write(release, 'site/tmux/config', siteconfig.tmux_config(config))
     write(release, 'site/stash/keys', '\n'.join(stash_keys) + ('\n' if stash_keys else ''))
     write(release, 'config/stash.allowed_signers', ''.join(f'stash namespaces="linspace-stash@{config["domain"]}" {key}\n' for key in stash_keys))

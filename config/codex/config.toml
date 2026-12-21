@@ -1,16 +1,17 @@
 #:schema https://developers.openai.com/codex/config-schema.json
 
-# Keep local API credentials in auth.json under the Codex configuration directory.
+# OpenAI/ChatGPT logins are stored in auth.json under the Codex configuration directory.
+# The openai_next provider below reads its key from OPENAI_NEXT_API_KEY instead.
 cli_auth_credentials_store = "file"
 
-# Model and companion catalog (relative to this file).
-model = "gpt-6-astra"
+# Model metadata comes from the catalog bundled with Codex.
+model = "gpt-6.3-astra"
 model_provider = "openai_next"
-model_catalog_json = "models-1m.json"
 
-# The catalog exposes 1M usable tokens; compact at 900K to retain headroom.
-model_context_window = 1000000
-model_auto_compact_token_limit = 900000
+# The bundled maximum is 872K tokens and Codex uses 95% of it (828,400).
+# Compact at 750K to retain headroom.
+model_context_window = 872000
+model_auto_compact_token_limit = 750000
 model_auto_compact_token_limit_scope = "total"
 
 # User preferences override the model catalog's defaults.
@@ -28,8 +29,8 @@ sandbox_mode = "danger-full-access"
 name = "OpenAI Next (HTTPS)"
 base_url = "https://us.api.openai-next.com/v1"
 wire_api = "responses"
-# Credentials stay in the client's normal auth storage, never in this file.
-requires_openai_auth = true
+env_key = "OPENAI_NEXT_API_KEY"
+env_key_instructions = "Export OPENAI_NEXT_API_KEY in the environment that starts the Codex app-server, then restart it."
 supports_websockets = false
 
 [tui]
@@ -45,3 +46,4 @@ status_line = [
   "fast-mode",
 ]
 status_line_use_colors = true
+screen_reader_detection_done = true
