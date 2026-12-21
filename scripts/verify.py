@@ -14,7 +14,7 @@ from pathlib import Path
 CLIENT_ROUTES = ('mihomo/install', 'mihomo/sub', 'mihomo/restart', 'mihomo/uninstall',
                  'tmux/install', 'tmux/config', 'tmux/uninstall',
                  'claude/install', 'claude/config', 'claude/uninstall',
-                 'codex/install', 'codex/config', 'codex/auth', 'codex/uninstall')
+                 'codex/install', 'codex/config', 'codex/uninstall')
 # A page name used only for read-only checks; the name may exist, so its page is accepted either way.
 PROBE_PAGE = 'linspace-verify'
 

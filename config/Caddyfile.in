@@ -13,7 +13,7 @@
         header X-Frame-Options "DENY"
         file_server
     }
-    @text path@@SSH_ROUTE@@ /mihomo/install /mihomo/sub /mihomo/restart /mihomo/uninstall /tmux/install /tmux/config /tmux/uninstall /claude/install /claude/config /claude/uninstall /codex/install /codex/config /codex/auth /codex/uninstall
+    @text path@@SSH_ROUTE@@ /mihomo/install /mihomo/sub /mihomo/restart /mihomo/uninstall /tmux/install /tmux/config /tmux/uninstall /claude/install /claude/config /claude/uninstall /codex/install /codex/config /codex/uninstall
     handle @text {
         header Content-Type "text/plain; charset=utf-8"
         header Cache-Control "no-store"

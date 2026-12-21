@@ -230,7 +230,7 @@ class Client:
         # Prior installer versions used a shared content-addressed cache.
         for digest in '@@CLIENT_CACHE_HASHES@@'.split():
             remove(cache / 'linspace' / digest, dry_run)
-        # The Codex auth helper may have downloaded a private Python runtime.
+        # Earlier installer versions' Codex auth helper may have downloaded a private Python runtime.
         if self.name == 'codex':
             for runtime in (cache / 'linspace').glob('python-*'):
                 if not runtime.is_symlink():
