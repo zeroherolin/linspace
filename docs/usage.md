@@ -126,7 +126,14 @@ Export the provider token in the environment that starts Codex:
 export OPENAI_NEXT_API_KEY='YOUR_CODEX_TOKEN'
 ```
 
-Start `codex` in your project directory. OpenAI/ChatGPT account logins are stored in `auth.json`; use `codex login` for those, and `codex login status` shows the saved state. Restart after changing settings.
+After changing the token, the relay URL or `config.toml`, restart the local app-server daemon so it picks up the current environment and settings, then start `codex` in your project directory:
+
+```sh
+codex app-server daemon restart
+cd /path/to/project && codex
+```
+
+OpenAI/ChatGPT account logins are stored in `auth.json`; use `codex login` for those, and `codex login status` shows the saved state. Restart after changing settings.
 
 Codex has no environment variable for a custom provider's URL, so the relay comes from `base_url` in `~/.codex/config.toml` (already set to the published relay). To use a different relay, update that value with the base script, which needs the downloaded `config.toml`:
 

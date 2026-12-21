@@ -53,6 +53,7 @@ export PATH="$HOME/.local/bin:$PATH"
 # curl -fsSL https://your-domain.cn/codex/base | bash
 
 # Start
+codex app-server daemon restart
 cd /path/to/project && codex
 ```
 
