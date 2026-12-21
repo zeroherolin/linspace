@@ -35,7 +35,7 @@ All routes except published pages are served on the canonical `domain` only. Eve
 | `/tmux/config` | Shared `~/.tmux.conf` contents |
 | `/claude/install`, `/codex/install` | Installers with verified download fallback |
 | `/claude/config` | Public JSON |
-| `/codex/config` | Public TOML |
+| `/codex/config`, `/codex/base` | Public TOML and a script that updates the selected provider's `base_url` |
 | `/claude/uninstall`, `/codex/uninstall` | Client uninstall scripts |
 | `/stash/upload0`–`7` | Upload scripts |
 | `/stash/download0`–`7` | Public GET/HEAD; signed PUT replaces content |
@@ -66,7 +66,7 @@ Every response carries `no-store`, `nosniff`, `X-Robots-Tag: noindex, nofollow` 
 
 ## Codex preset
 
-`config/codex/config.toml` holds the shared model, provider, context and client preferences. Model metadata comes from the catalog bundled with Codex. The preset selects `gpt-6.3-astra` with an 872,000-token context window (Codex uses 95% of it, 828,400) and compacts at 750,000 tokens. It uses `xhigh` reasoning, the relay `https://us.api.openai-next.com/v1`, `on-request` / `auto_review` approvals and `danger-full-access`. `cli_auth_credentials_store = "file"` keeps OpenAI/ChatGPT logins in the client's `auth.json`; the `openai_next` provider instead reads its key from `OPENAI_NEXT_API_KEY` through `env_key`. Credentials are never bundled. Codex has no environment variable that overrides a custom provider's `base_url`; the URL comes from the preset and can be overridden per launch with `-c` or by editing the downloaded file. Offline checks validate TOML against the [official schema](https://developers.openai.com/codex/config-schema.json) and verify nonempty fields, context bounds and provider definitions, not the complete product schema.
+`config/codex/config.toml` holds the shared model, provider, context and client preferences. Model metadata comes from the catalog bundled with Codex. The preset selects `gpt-6.3-astra` with an 872,000-token context window (Codex uses 95% of it, 828,400) and compacts at 750,000 tokens. It uses `xhigh` reasoning, the relay `https://us.api.openai-next.com/v1`, `on-request` / `auto_review` approvals and `danger-full-access`. `cli_auth_credentials_store = "file"` keeps OpenAI/ChatGPT logins in the client's `auth.json`; the `openai_next` provider instead reads its key from `OPENAI_NEXT_API_KEY` through `env_key`. Credentials are never bundled. Codex has no environment variable that overrides a custom provider's `base_url`, so `/codex/base` rewrites that single value in `config.toml` atomically after validating the URL and TOML; it never touches credentials. Offline checks validate TOML against the [official schema](https://developers.openai.com/codex/config-schema.json) and verify nonempty fields, context bounds and provider definitions, not the complete product schema.
 
 The auth script writes `auth.json` with mode `600` through a staged replacement that rolls back on failure and keeps no backup; its prompts and flags are in the [user guide](usage.md#codex).
 

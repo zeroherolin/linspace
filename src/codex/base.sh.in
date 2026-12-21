@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+@@include:src/common/ui.sh@@
+# Replace the selected Codex provider's base_url locally; no credentials are sent to the site.
+set +x
+set -Eeuo pipefail
+
+fail() { linspace_log ERROR "$*"; exit 1; }
+usage() {
+    cat <<'USAGE'
+Usage: curl -fsSL https://@@DOMAIN@@/codex/base | bash -s -- [BASE_URL]
+  -u, --base-url URL  Replace the selected provider's existing base_url in config.toml
+  -h, --help          Show this help
+Without URL, prompt visibly for it; Enter keeps the existing URL.
+Updates $CODEX_HOME/config.toml, or ~/.codex/config.toml by default.
+The file is replaced atomically without retained backups. Run without sudo.
+Missing Python is downloaded with a verified fallback.
+USAGE
+}
+
+main() {
+    local base_url='' url_given=false config_dir
+    local LC_ALL=C
+    while [[ $# -gt 0 ]]; do
+        case $1 in
+            -u|--base-url)
+                [[ $# -ge 2 && -n $2 ]] || fail 'Missing value after -u.'
+                [[ $url_given == false ]] || fail 'Pass the base URL only once.'
+                base_url=$2; url_given=true; shift 2 ;;
+            -h|--help) usage; return 0 ;;
+            -*) fail 'Unexpected option. Use bash -s -- [BASE_URL], or --help.' ;;
+            *)
+                [[ $url_given == false && -n $1 ]] || fail 'Pass the base URL only once.'
+                base_url=$1; url_given=true; shift ;;
+        esac
+    done
+    if [[ $url_given == false ]]; then
+        ( : < /dev/tty ) 2>/dev/null || fail 'No base URL. Pass it as an argument or run from a terminal.'
+        IFS= read -r -p 'Codex base_url (Enter to keep current): ' base_url < /dev/tty || fail 'Could not read the base URL.'
+        [[ -n $base_url ]] || { linspace_log OK 'Kept the current base_url.'; return 0; }
+    fi
+    config_dir=${CODEX_HOME:-${HOME:?HOME is required when CODEX_HOME is unset}/.codex}
+    [[ $config_dir == /* ]] || fail 'Use an absolute path for CODEX_HOME.'
+    [[ -d $config_dir && -O $config_dir ]] || fail 'The configuration directory must already exist and belong to the current user.'
+    umask 077
+
+    LINSPACE_DOWNLOAD_CACHE=${XDG_CACHE_HOME:-${HOME:?HOME is required}/.cache}/linspace
+    linspace_python || fail 'Could not prepare Python to update base_url.'
+    "$LINSPACE_PYTHON" -I - "$config_dir" "$base_url" <<'LINSPACE_CODEX_BASE_PY'
+import atexit, base64, pathlib, sys, tempfile
+_vendor = tempfile.TemporaryDirectory(prefix='linspace-tomli-')
+atexit.register(_vendor.cleanup)
+_vendor_path = pathlib.Path(_vendor.name) / 'vendor.zip'
+_vendor_path.write_bytes(base64.b64decode('@@TOMLI_ZIP@@'))
+sys.path.insert(0, str(_vendor_path))
+@@include:src/codex/provider_base.py@@
+provider_base_main()
+LINSPACE_CODEX_BASE_PY
+}
+
+@@include:src/common/download.sh.in@@
+
+# Parse the complete function before acting on a streamed download.
+main "$@"

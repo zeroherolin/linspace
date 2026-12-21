@@ -125,7 +125,7 @@ def build(config_path, output=None, internal=False):
         'site/mihomo/install': 'src/mihomo/install.sh.in', 'site/mihomo/sub': 'src/mihomo/sub.sh.in',
         'site/mihomo/restart': 'src/mihomo/restart.sh',
         'site/tmux/install': 'src/tmux/install.sh.in', 'site/tmux/uninstall': 'src/tmux/uninstall.sh.in',
-        'site/stash/clear': 'src/stash/clear.sh',
+        'site/codex/base': 'src/codex/base.sh.in', 'site/stash/clear': 'src/stash/clear.sh',
         'config/Caddyfile': 'config/Caddyfile.in', 'config/stash.caddy.template': 'src/stash/stash.caddy.in',
         'service/stashd.py': 'src/stash/stashd.py', 'service/stashd.service': 'src/stash/stashd.service',
         'service/stashd.socket': 'src/stash/stashd.socket',

@@ -128,13 +128,19 @@ export OPENAI_NEXT_API_KEY='YOUR_CODEX_TOKEN'
 
 Start `codex` in your project directory. OpenAI/ChatGPT account logins are stored in `auth.json`; use `codex login` for those, and `codex login status` shows the saved state. Restart after changing settings.
 
-Codex has no environment variable for a custom provider's URL, so the relay comes from `base_url` in `~/.codex/config.toml` (already set to the published relay). To use a different relay without editing the file, override that value for one launch:
+Codex has no environment variable for a custom provider's URL, so the relay comes from `base_url` in `~/.codex/config.toml` (already set to the published relay). To use a different relay, update that value with the base script, which needs the downloaded `config.toml`:
 
 ```sh
-codex -c 'model_providers.openai_next.base_url="https://relay.example/v1"'
+curl -fsSL https://your-domain.cn/codex/base | bash
 ```
 
-Enter the URL in shell history only if that is acceptable on the machine; the override never stores it. Edit the `base_url` line in `~/.codex/config.toml` to make the change persistent, and download `/codex/config` again only when you want to reset to the published preset.
+The script asks for `base_url` visibly (Enter keeps the current value) and replaces only that value for the provider selected in `config.toml`. For unattended use, pass the URL as an argument; it is visible in shell history and the process list:
+
+```sh
+curl -fsSL https://your-domain.cn/codex/base | bash -s -- 'https://relay.example/v1'
+```
+
+The URL must be an absolute HTTP(S) address without userinfo, whitespace or a fragment; invalid input changes nothing. Credentials are untouched; download `/codex/config` again only when you want to reset to the published preset.
 
 ## Stash
 

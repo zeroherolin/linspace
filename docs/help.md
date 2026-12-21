@@ -48,8 +48,9 @@ curl -fsSL https://your-domain.cn/codex/config -o ~/.codex/config.toml
 chmod 600 ~/.codex/config.toml
 export PATH="$HOME/.local/bin:$PATH"
 
-# Optional: relay credentials
+# Optional: relay credentials and URL
 # export OPENAI_NEXT_API_KEY='YOUR_CODEX_TOKEN'
+# curl -fsSL https://your-domain.cn/codex/base | bash
 
 # Start
 cd /path/to/project && codex

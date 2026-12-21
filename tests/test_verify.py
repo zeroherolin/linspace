@@ -27,12 +27,13 @@ class VerificationTests(unittest.TestCase):
             verify.verify(meta)
         self.assertTrue(any(call.args[1] == '/codex/config' for call in probe.call_args_list))
         self.assertTrue(any(call.args[1] == '/codex/install' for call in probe.call_args_list))
+        self.assertTrue(any(call.args[1] == '/codex/base' for call in probe.call_args_list))
         self.assertTrue(any(call.args[1] == '/tmux/install' for call in probe.call_args_list))
         self.assertTrue(any(call.args[1] == '/tmux/uninstall' for call in probe.call_args_list))
         self.assertTrue(any(call.args[1] == '/tmux/config' for call in probe.call_args_list))
         self.assertTrue(any(call.args[1] == '/help' for call in probe.call_args_list))
         self.assertTrue(any(call.args[1] == '/help2' for call in probe.call_args_list))
-        for broken_path in ['/codex/config', '/codex/install']:
+        for broken_path in ['/codex/config', '/codex/base', '/codex/install']:
             def broken(domain, path, *args, **kwargs):
                 if path == broken_path:
                     return (302, {'location': 'https://wrong.example.test/'}) if path.endswith('/install') else (404, {})
